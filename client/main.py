@@ -3,7 +3,7 @@
 import sys
 
 import requests.exceptions
-from usgs_client import fetch_earthquakes
+from api_client import get_events, get_live_earthquakes
 from earthquake import (
     parse_earthquake,
     filter_by_magnitude,
@@ -82,22 +82,19 @@ def run(args=None):
 
     # --- Request Layer ---
     try:
-        raw_features = fetch_earthquakes(
-            time_period=options["time_period"],
-            min_magnitude=options["min_magnitude"],
-        )
+        quakes = get_events()
     except requests.exceptions.Timeout:
-        print("\nThe USGS API timed out. Try again in a moment.")
+        print("\nThe API timed out. Try again in a moment.")
         return
     except requests.exceptions.ConnectionError:
-        print("\nCould not connect to the USGS API. Check your internet connection.")
+        print("\nCould not connect to the API.")
         return
     except requests.exceptions.HTTPError as e:
-        print(f"\nThe USGS API returned an error: {e}")
+        print(f"\nThe API returned an error: {e}")
         return
 
     # --- Transform Layer ---
-    quakes = [parse_earthquake(f) for f in raw_features]
+    # quakes = [parse_earthquake(f) for f in raw_features]  ||| Not needed
 
     if options["keyword"]:
         quakes = filter_by_keyword(quakes, options["keyword"])

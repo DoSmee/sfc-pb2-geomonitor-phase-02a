@@ -109,8 +109,16 @@ class TestParseEarthquake:
     def test_returns_dict_with_all_expected_keys(self):
         result = parse_earthquake(SAMPLE_FEATURE_JAPAN)
         expected_keys = {
-            "id", "magnitude", "place", "time", "longitude", "latitude",
-            "url", "felt", "tsunami", "alert",
+            "id",
+            "magnitude",
+            "place",
+            "time",
+            "longitude",
+            "latitude",
+            "url",
+            "felt",
+            "tsunami",
+            "alert",
         }
         assert set(result.keys()) == expected_keys
 
@@ -145,27 +153,42 @@ class TestParseEarthquake:
 # ---------------------------------------------------------------------------
 
 PARSED_JAPAN = {
-    "id": "us7000m4wl", "magnitude": 7.5,
-    "place": "18 km SW of Suzu, Japan", "time": "2024-01-01 07:10 UTC",
-    "longitude": 136.85, "latitude": 37.29,
+    "id": "us7000m4wl",
+    "magnitude": 7.5,
+    "place": "18 km SW of Suzu, Japan",
+    "time": "2024-01-01 07:10 UTC",
+    "longitude": 136.85,
+    "latitude": 37.29,
     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000m4wl",
-    "felt": 2816, "tsunami": 1, "alert": "red",
+    "felt": 2816,
+    "tsunami": 1,
+    "alert": "red",
 }
 
 PARSED_CALIFORNIA = {
-    "id": "us6000nh8p", "magnitude": 4.2,
-    "place": "10 km NE of Ridgecrest, California", "time": "2024-01-29 11:52 UTC",
-    "longitude": -117.59, "latitude": 35.67,
+    "id": "us6000nh8p",
+    "magnitude": 4.2,
+    "place": "10 km NE of Ridgecrest, California",
+    "time": "2024-01-29 11:52 UTC",
+    "longitude": -117.59,
+    "latitude": 35.67,
     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000nh8p",
-    "felt": 85, "tsunami": 0, "alert": "green",
+    "felt": 85,
+    "tsunami": 0,
+    "alert": "green",
 }
 
 PARSED_ALASKA = {
-    "id": "ak024bexz7n5", "magnitude": 2.1,
-    "place": "45 km N of Anchorage, Alaska", "time": "2024-02-15 20:11 UTC",
-    "longitude": -149.90, "latitude": 61.62,
+    "id": "ak024bexz7n5",
+    "magnitude": 2.1,
+    "place": "45 km N of Anchorage, Alaska",
+    "time": "2024-02-15 20:11 UTC",
+    "longitude": -149.90,
+    "latitude": 61.62,
     "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ak024bexz7n5",
-    "felt": None, "tsunami": 0, "alert": None,
+    "felt": None,
+    "tsunami": 0,
+    "alert": None,
 }
 
 
